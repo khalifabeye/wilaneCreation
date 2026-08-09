@@ -1,6 +1,6 @@
 # Wilane Creation
 
-Site vitrine pour **Wilane Creation** — design graphique, community management, account boost et formations.
+Site vitrine pour **Wilane Creation** : design graphique, community management, account boost et formations.
 
 ## Stack
 

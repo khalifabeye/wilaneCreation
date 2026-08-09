@@ -15,7 +15,7 @@ const SERVICES = [
   {
     id: '03',
     title: 'Account boost',
-    text: 'Stratégies de croissance pour Instagram, TikTok et plus — audience réelle, résultats mesurables.',
+    text: 'Stratégies de croissance pour Instagram, TikTok et plus. Audience réelle, résultats mesurables.',
   },
   {
     id: '04',
@@ -42,6 +42,17 @@ const FORMATIONS = [
   },
 ]
 
+const MARQUEE = [
+  'Identité',
+  'Visuel',
+  'Community',
+  'Boost',
+  'Formation',
+  'Storytelling',
+  'Direction artistique',
+  'Croissance',
+]
+
 function App() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -64,6 +75,8 @@ function App() {
 
   return (
     <div className="page">
+      <div className="grain" aria-hidden="true" />
+
       <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
         <a className="nav__brand" href="#top" onClick={closeMenu}>
           Wilane <span>Creation</span>
@@ -101,17 +114,25 @@ function App() {
               alt=""
             />
             <div className="hero__veil" />
+            <div className="hero__frame" />
+            <span className="hero__slash" />
           </div>
+
           <div className="hero__content">
-            <p className="hero__brand reveal">Wilane Creation</p>
+            <p className="hero__brand reveal">
+              <span className="hero__brand-line">Wilane</span>
+              <span className="hero__brand-line hero__brand-line--accent">
+                Creation
+              </span>
+            </p>
             <h1 className="hero__title reveal reveal--delay-1">
               La présence visuelle
               <br />
               qui fait grandir.
             </h1>
             <p className="hero__lead reveal reveal--delay-2">
-              Design graphique, community, boost de comptes et formations —
-              pour les marques qui veulent être vues, comprises, suivies.
+              Design graphique, community, boost de comptes et formations.
+              Pour les marques qui veulent être vues, comprises, suivies.
             </p>
             <div className="hero__actions reveal reveal--delay-3">
               <a className="btn btn--primary" href="#contact">
@@ -122,23 +143,45 @@ function App() {
               </a>
             </div>
           </div>
+
+          <p className="hero__aside reveal reveal--delay-2" aria-hidden="true">
+            est. 2024
+          </p>
+
           <a className="hero__scroll" href="#services" aria-label="Descendre">
             <span />
           </a>
         </section>
 
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee__track">
+            {[...MARQUEE, ...MARQUEE].map((word, i) => (
+              <span key={`${word}-${i}`}>
+                {word}
+                <i>*</i>
+              </span>
+            ))}
+          </div>
+        </div>
+
         <section id="services" className="section services">
           <div className="section__intro">
             <p className="eyebrow">Services</p>
-            <h2>Quatre leviers. Une direction claire.</h2>
+            <h2>
+              Quatre leviers.
+              <span className="title-accent"> Une direction claire.</span>
+            </h2>
             <p className="section__text">
-              Du premier pixel au dernier like — une offre complète pour bâtir
+              Du premier pixel au dernier like. Une offre complète pour bâtir
               une image forte et une audience qui engage.
             </p>
           </div>
           <ul className="services__grid">
             {SERVICES.map((service) => (
               <li key={service.id} className="service">
+                <span className="service__watermark" aria-hidden="true">
+                  {service.id}
+                </span>
                 <span className="service__id">{service.id}</span>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
@@ -149,49 +192,78 @@ function App() {
 
         <section id="approche" className="section approach">
           <div className="approach__visual">
-            <img
-              src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80"
-              alt="Espace de travail créatif avec maquettes et outils de design"
-            />
+            <div className="approach__cut">
+              <img
+                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1400&q=80"
+                alt="Espace de travail créatif avec maquettes et outils de design"
+              />
+            </div>
+            <span className="approach__stamp" aria-hidden="true">
+              WC
+            </span>
           </div>
           <div className="approach__copy">
             <p className="eyebrow">Approche</p>
-            <h2>Créer. Diffuser. Amplifier.</h2>
+            <h2>
+              Créer.
+              <br />
+              Diffuser.
+              <br />
+              <span className="title-accent">Amplifier.</span>
+            </h2>
             <p>
               Chaque projet commence par l’essentiel : qui tu es, à qui tu
-              parles, et ce que tu veux faire ressentir. Ensuite, on construit
-              le système — visuel, éditorial, croissance — pour que tout
-              avance dans le même sens.
+              parles, et ce que tu veux faire ressentir. Ensuite on construit le
+              système (visuel, éditorial, croissance) pour que tout avance dans
+              le même sens.
             </p>
             <ol className="steps">
               <li>
-                <strong>Diagnostiquer</strong>
-                <span>Audit de présence et objectifs clairs.</span>
+                <span className="steps__num">01</span>
+                <div>
+                  <strong>Diagnostiquer</strong>
+                  <span>Audit de présence et objectifs clairs.</span>
+                </div>
               </li>
               <li>
-                <strong>Construire</strong>
-                <span>Identité, contenus, calendrier éditorial.</span>
+                <span className="steps__num">02</span>
+                <div>
+                  <strong>Construire</strong>
+                  <span>Identité, contenus, calendrier éditorial.</span>
+                </div>
               </li>
               <li>
-                <strong>Accélérer</strong>
-                <span>Boost, itérations, formations pour autonomie.</span>
+                <span className="steps__num">03</span>
+                <div>
+                  <strong>Accélérer</strong>
+                  <span>Boost, itérations, formations pour autonomie.</span>
+                </div>
               </li>
             </ol>
           </div>
         </section>
 
         <section id="formations" className="section formations">
-          <div className="section__intro">
-            <p className="eyebrow">Formations</p>
-            <h2>Apprendre à produire. Apprendre à croître.</h2>
-            <p className="section__text">
-              Des sessions concrètes, orientées résultat — pour toi ou ton
-              équipe.
+          <div className="formations__head">
+            <div className="section__intro">
+              <p className="eyebrow">Formations</p>
+              <h2>
+                Apprendre à produire.
+                <span className="title-accent"> Apprendre à croître.</span>
+              </h2>
+              <p className="section__text">
+                Des sessions concrètes, orientées résultat. Pour toi ou ton
+                équipe.
+              </p>
+            </div>
+            <p className="formations__rotate" aria-hidden="true">
+              learn / make / grow
             </p>
           </div>
           <div className="formations__list">
-            {FORMATIONS.map((item) => (
+            {FORMATIONS.map((item, index) => (
               <article key={item.title} className="formation">
+                <span className="formation__index">0{index + 1}</span>
                 <div>
                   <h3>{item.title}</h3>
                   <p>{item.detail}</p>
@@ -204,11 +276,16 @@ function App() {
 
         <section id="contact" className="section contact">
           <div className="contact__panel">
+            <span className="contact__orb" aria-hidden="true" />
             <p className="eyebrow">Contact</p>
-            <h2>Prêt à faire briller ta marque ?</h2>
+            <h2>
+              Prêt à faire
+              <br />
+              <span className="title-accent">briller ta marque ?</span>
+            </h2>
             <p>
               Parle-moi de ton projet, de ta communauté ou de la formation dont
-              tu as besoin. Réponse rapide, propositions sur-mesure.
+              tu as besoin. Réponse rapide, propositions sur mesure.
             </p>
             <div className="contact__actions">
               <a
@@ -231,7 +308,9 @@ function App() {
       </main>
 
       <footer className="footer">
-        <p className="footer__brand">Wilane Creation</p>
+        <p className="footer__brand">
+          Wilane <span>Creation</span>
+        </p>
         <p className="footer__note">
           Design · Community · Boost · Formations
         </p>

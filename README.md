@@ -2,10 +2,14 @@
 
 Site vitrine pour **Wilane Creation** : design graphique, community management, account boost et formations.
 
+## Live
+
+Production : https://wilane-creation.vercel.app
+
 ## Stack
 
 - React + Vite
-- Déploiement prévu sur [Vercel](https://vercel.com)
+- Déployé sur [Vercel](https://vercel.com) (repo GitHub connecté, deploy auto à chaque push sur `main`)
 
 ## Développement local
 
@@ -21,11 +25,12 @@ npm run build
 npm run preview
 ```
 
-## Déploiement Vercel
+## Déploiement
 
-1. Importer le dépôt GitHub dans Vercel
-2. Framework preset : **Vite**
-3. Build command : `npm run build`
-4. Output directory : `dist`
+```bash
+npm run deploy
+```
+
+Ou simplement push sur `main` : Vercel rebuild automatiquement.
 
 Le fichier `vercel.json` gère le routing SPA.

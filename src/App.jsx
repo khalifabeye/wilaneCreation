@@ -41,7 +41,7 @@ const WORKS = [
     tag: 'Community',
     tone: 'cyan',
     image:
-      'https://images.unsplash.com/photo-1611162617474-5b21e11e480f?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=1200&q=80',
   },
   {
     title: 'Orbit Growth Drop',
@@ -55,7 +55,7 @@ const WORKS = [
     tag: 'Formation',
     tone: 'amber',
     image:
-      'https://images.unsplash.com/photo-1626785774573-4b7993143464?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
   },
 ]
 
